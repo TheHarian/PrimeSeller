@@ -32,13 +32,3 @@ messages:
     additem-error: "<white>Cannot add <red>%material%<white> to the buyer's item list."
     not-number: "<red>Please enter a valid number."
     invalid-gamemode: "<red>The seller can only be used in the following gamemodes: <yellow>%gamemodes%"
-
-  # Auto-sell messages
-  autosell:
-    enabled: "<green>Auto-sell enabled!"
-    disabled: "<red>Auto-sell disabled!"
-    added: "<green>Item <yellow>%item% <green>added to auto-sell"
-    removed: "<red>Item <yellow>%item% <red>removed from auto-sell"
-    already-added: "<red>This item is already added to auto-sell"
-    limit-reached: "<red>You have reached the auto-sell limit! Maximum: %max-slots% items"
-    sell: "<green>Auto-sell: <gray>sold <yellow>%amount% <gray>items for <green>%price%"

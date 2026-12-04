@@ -14,6 +14,5 @@ public class ListenerManager implements Manager {
     public void init(@NotNull PrimeSeller plugin) {
         new SellerListener(plugin);
         new PlayerCloseListener(plugin);
-        new AutoSellerListener(plugin);
     }
 }

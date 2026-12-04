@@ -200,20 +200,20 @@ public class MenuHelper {
             return;
         }
 
-        try {
-            var component = meta.getCustomModelDataComponent();
-
-            List<Float> floats = new ArrayList<>();
-            for (Double value : modelDataList) {
-                floats.add(value.floatValue());
-            }
-
-            component.setFloats(floats);
-            meta.setCustomModelDataComponent(component);
-        } catch (NoSuchMethodError e) {
-            // old version
-            meta.setCustomModelData(modelDataList.getFirst().intValue());
-        }
+//        try {
+//            var component = meta.getCustomModelDataComponent();
+//
+//            List<Float> floats = new ArrayList<>();
+//            for (Double value : modelDataList) {
+//                floats.add(value.floatValue());
+//            }
+//
+//            component.setFloats(floats);
+//            meta.setCustomModelDataComponent(component);
+//        } catch (NoSuchMethodError e) {
+//            // old version
+            meta.setCustomModelData(modelDataList.get(0).intValue());
+//        }
     }
 
     private @NotNull String replacePlaceholders(@NotNull String text, @NotNull String... placeholders) {

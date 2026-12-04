@@ -27,14 +27,4 @@ understating-price:
   percent: 0.1  # Процент, на который будет снижена цена при продаже
   min-percent: 30  # Минимальный процент от суммы, ниже которого цена не опустится
 
-# Автопродажа
-autosell:
-  check-interval: 100  # Как часто нужно проверять инвентари для автопродажи (в тиках - 20 тиков = 1 секунда)
-  enable-autosell-messages: false  # включение сообщений об авто-продаже продаже предметов
-
 prefix: "<gradient:#5637bc:#9258ff>[Скупщик]</gradient> <#b9b9b9>|"
-
-# Здесь Mini-Messages не поддерживается
-placeholders:
-  autosell-enabled: "&aВключен"
-  autosell-disabled: "&cВыключен"

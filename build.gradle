@@ -7,7 +7,7 @@ version = '2.1.2'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
@@ -23,9 +23,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:26.2.build.117-stable'
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
     compileOnly 'su.nightexpress.nightcore:main:2.16.4'
-    compileOnly 'su.nightexpress.excellenteconomy:ExcellentEconomy:2.8.0'
     compileOnly 'me.clip:placeholderapi:2.12.3'
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
         exclude group: "org.bukkit", module: "bukkit"
@@ -33,7 +32,7 @@ dependencies {
 }
 
 tasks.jar {
-    archiveBaseName.set("PrimeSeller-Fork")
+    archiveBaseName.set("PrimeSeller")
 }
 
 tasks.processResources {

@@ -32,13 +32,3 @@ messages:
     additem-error: "<white>Нельзя добавить <red>%material%<white> в список скупаемых предметов."
     not-number: "<red>Введите правильное число."
     invalid-gamemode: "<red>Использовать скупщика можно только в режимах: <yellow>%gamemodes%"
-
-  # Сообщения автопродажи
-  autosell:
-    enabled: "<green>Автопродажа включена!"
-    disabled: "<red>Автопродажа выключена!"
-    added: "<green>Предмет <yellow>%item% <green>добавлен в автопродажу"
-    removed: "<red>Предмет <yellow>%item% <red>удален из автопродажи"
-    already-added: "<red>Этот предмет уже добавлен в автопродажу"
-    limit-reached: "<red>Вы достигли лимита автопродажи! Максимум: %max-slots% предметов"
-    sell: "<green>Автопродажа: <gray>продано <yellow>%amount% <gray>предметов за <green>%price%"

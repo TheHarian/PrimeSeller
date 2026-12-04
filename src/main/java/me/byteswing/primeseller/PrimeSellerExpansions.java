@@ -20,10 +20,8 @@
 package me.byteswing.primeseller;
 
 import me.byteswing.primeseller.configurations.database.UnlimSoldItems;
-import me.byteswing.primeseller.managers.AutoSellerManager;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import me.byteswing.primeseller.util.Updater;
 import me.byteswing.primeseller.util.Util;
@@ -66,17 +64,6 @@ public class PrimeSellerExpansions extends PlaceholderExpansion {
         }
         if (params.equalsIgnoreCase("sold_items_number")) {
             return String.valueOf(UnlimSoldItems.get(player.getUniqueId()));
-        }
-        if (params.equalsIgnoreCase("autoseller_status")) {
-            Player onlinePlayer = player.getPlayer();
-            if (onlinePlayer == null) {
-                String playerName = player.getName();
-                return (playerName != null ? playerName : player.getUniqueId()) + " - offline";
-            }
-            if (AutoSellerManager.isAutoSellEnabled(onlinePlayer)) {
-                return plugin.getConfig().getString("placeholders.autosell-enabled", "enabled");
-            }
-            return plugin.getConfig().getString("placeholders.autosell-disabled", "disabled");
         }
 
         return null;

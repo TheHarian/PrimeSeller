@@ -15,25 +15,10 @@ inv-sell-priority: "LIMITED"
 allowed-sell-gamemode:
   - survival
 
-economy:
-  # You can use ExcellentEconomy instead of Vault
-  excellent-economy:
-    enable: false  # If disabled, Vault will be used.
-    currency: "money"
-
 understating-price:
   enable: true  # Enable price reduction on sales
   items: 512  # How many items must be sold to reduce the price
   percent: 0.1  # Percentage by which the price will be reduced on sale
   min-percent: 30  # Minimum percentage of the original price below which the price will not drop
 
-# Auto-sell
-autosell:
-  check-interval: 100  # How often to check inventories for auto-selling (in ticks - 20 ticks = 1 second)
-  enable-autosell-messages: false  # Enable messages about auto-selling items
-
 prefix: "<gradient:#5637bc:#9258ff>[Buyer]</gradient> <#b9b9b9>|"
-
-placeholders:
-  autosell-enabled: "&aEnabled"
-  autosell-disabled: "&cDisabled"

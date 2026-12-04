@@ -23,7 +23,6 @@ import me.byteswing.primeseller.configurations.ItemsConfig;
 import me.byteswing.primeseller.configurations.database.MapBase;
 import me.byteswing.primeseller.configurations.database.SellItem;
 import me.byteswing.primeseller.configurations.database.UnlimSoldItems;
-import me.byteswing.primeseller.managers.AutoSellerManager;
 import me.byteswing.primeseller.managers.EconomyManager;
 import me.byteswing.primeseller.tasks.PlayerGUITask;
 import me.byteswing.primeseller.util.MenuHelper;
@@ -102,7 +101,7 @@ public class SellerMenu {
             menuHelper.addItemByMaterial(inv, path, material, sellItem.getSlot(), placeholders);
         }
 
-        String[] placeholders = {"%lim-time%", Updater.getLimitedTime(), "%unlim-time%", Updater.getUnLimitedTime(), "%lim-time-format%", Util.limitedFormat, "%unlim-time-format%", Util.unlimitedFormat, "%autosell-slots%", String.valueOf(AutoSellerManager.getAutoSellMaterials(player).size()), "%autosell-max-slots%", String.valueOf(AutoSellerManager.getMaxAutoSellSlots(player))};
+        String[] placeholders = {"%lim-time%", Updater.getLimitedTime(), "%unlim-time%", Updater.getUnLimitedTime(), "%lim-time-format%", Util.limitedFormat, "%unlim-time-format%", Util.unlimitedFormat,};
         menuHelper.addCustomItems(inv, placeholders);
         if (!menuHelper.isEnabled("divider")) return;
         for (int i = 0; i < inv.getSize(); i++) {

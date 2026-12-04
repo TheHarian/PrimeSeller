@@ -25,7 +25,6 @@ import me.byteswing.primeseller.configurations.ItemsConfig;
 import me.byteswing.primeseller.configurations.MessagesConfig;
 import me.byteswing.primeseller.configurations.database.MapBase;
 import me.byteswing.primeseller.configurations.database.UnlimSoldItems;
-import me.byteswing.primeseller.managers.AutoSellerManager;
 import me.byteswing.primeseller.managers.SellerManager;
 import me.byteswing.primeseller.tasks.UpdaterTask;
 import org.bukkit.scheduler.BukkitTask;
@@ -100,7 +99,6 @@ public class Updater {
 
             UnlimSoldItems.clear();
 
-            AutoSellerManager.resetAllLimitedStats();
             MapBase.clearLimited();
 
             Util.limitedFormat = Util.formattedTime(limitedUpdateSeconds);
@@ -128,7 +126,6 @@ public class Updater {
             counter.put("unlimited", unlimitedUpdateSeconds);
             Util.update = true;
 
-            AutoSellerManager.resetAllUnlimitedStats();
             MapBase.clearUnLimited();
 
             Understating.resetCounters();

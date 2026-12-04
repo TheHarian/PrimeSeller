@@ -16,8 +16,6 @@
 
 package me.byteswing.primeseller.managers;
 
-import me.byteswing.primeseller.economy.ExcellentEconomy;
-import me.byteswing.primeseller.economy.EconomyProvider;
 import me.byteswing.primeseller.economy.VaultEconomy;
 import me.byteswing.primeseller.PrimeSeller;
 import org.bukkit.entity.Player;
@@ -25,39 +23,29 @@ import org.jetbrains.annotations.NotNull;
 
 public class EconomyManager {
     private static PrimeSeller plugin;
-    private static EconomyProvider currentEconomy;
+    private static VaultEconomy economy;
 
     public static void init(PrimeSeller plugin) {
         EconomyManager.plugin = plugin;
-        reload();
-    }
-
-    public static void reload() {
-        boolean isExcellentEconomy = plugin.getConfig().getBoolean("economy.excellent-economy.enable", false);
-
-        if (isExcellentEconomy) {
-            currentEconomy = new ExcellentEconomy(plugin);
-        } else {
-            currentEconomy = new VaultEconomy(plugin);
-        }
+        economy = new VaultEconomy(plugin);
     }
 
     public static void addBalance(@NotNull Player player, double amount) {
-        if (currentEconomy != null && currentEconomy.isAvailable()) {
-            currentEconomy.addBalance(player, amount);
+        if (economy != null && economy.isAvailable()) {
+            economy.addBalance(player, amount);
         } else {
             plugin.getLogger().warning("No available economy provider to add balance!");
         }
     }
 
     public static @NotNull String format(double amount) {
-        if (currentEconomy != null && currentEconomy.isAvailable()) {
-            return currentEconomy.format(amount);
+        if (economy != null && economy.isAvailable()) {
+            return economy.format(amount);
         }
         return String.valueOf(amount);
     }
 
     public static boolean isEconomyAvailable() {
-        return currentEconomy != null && currentEconomy.isAvailable();
+        return economy != null && economy.isAvailable();
     }
 }

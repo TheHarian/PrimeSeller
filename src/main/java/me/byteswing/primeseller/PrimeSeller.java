@@ -21,7 +21,6 @@ package me.byteswing.primeseller;
 
 import me.byteswing.primeseller.managers.*;
 import me.byteswing.primeseller.configurations.database.MapBase;
-import me.byteswing.primeseller.menu.AutoSellerMenu;
 import me.byteswing.primeseller.menu.SellerMenu;
 import me.byteswing.primeseller.util.Chat;
 import me.byteswing.primeseller.util.MenuHelper;
@@ -32,7 +31,6 @@ import org.jetbrains.annotations.NotNull;
 
 public final class PrimeSeller extends JavaPlugin {
     private MenuHelper sellerMenuHelper;
-    private MenuHelper autoSellerMenuHelper;
 
     @Override
     public void onEnable() {
@@ -53,15 +51,11 @@ public final class PrimeSeller extends JavaPlugin {
         }
         sellerMenuHelper = new MenuHelper(this, "seller-menu",
                 "lim-item", "unlim-item", "divider");
-        autoSellerMenuHelper = new MenuHelper(this, "autoseller-menu",
-                "autosell-item", "divider", "toggle-button", "navigation");
 
         Chat.init(this);
         Updater.start(this);
         LanguageManager.reload(this);
-        AutoSellerManager.init(this);
         SellerMenu.init(this);
-        AutoSellerMenu.init(this);
         loadManager(new ListenerManager(), this);
         loadManager(new CommandManager(), this);
 
@@ -75,7 +69,6 @@ public final class PrimeSeller extends JavaPlugin {
     @Override
     public void onDisable() {
         Updater.stop();
-        AutoSellerManager.disable();
         SellerMenu.disable();
         MapBase.clear();
         msg("██████╗░██████╗░██╗███╗░░░███╗███████╗░██████╗███████╗██╗░░░░░██╗░░░░░███████╗██████╗░");
@@ -97,9 +90,5 @@ public final class PrimeSeller extends JavaPlugin {
 
     public MenuHelper getSellerMenuHelper() {
         return sellerMenuHelper;
-    }
-
-    public MenuHelper getAutoSellerMenuHelper() {
-        return autoSellerMenuHelper;
     }
 }

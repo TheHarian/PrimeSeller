@@ -4,7 +4,7 @@ main: ${group}.PrimeSeller
 authors:
   - destroydevs
   - golovin12
-api-version: 1.21
+api-version: 1.20
 description: Скупщик предметов
 softdepend: [ Vault, ExcellentEconomy, PlaceholderAPI ]
 
@@ -13,10 +13,6 @@ commands:
     aliases:
       - 'sell'
       - 'buyer'
-  autoseller:
-    aliases:
-      - 'autosell'
-      - 'asell'
   primeseller:
     aliases:
       - 'psell'
@@ -26,19 +22,9 @@ permissions:
     description: Права игрока
     children:
       primeseller.seller: true
-      primeseller.autoseller: true
   primeseller.seller:
     description: Право открытия меню продажи
     default: true
-  primeseller.autoseller:
-    description: Право открытия меню автопродажи
-    default: true
-  primeseller.autoseller.*:
-    description: Лимит на предметы в автопродаже
-    default: false
-  primeseller.autoseller.bypass:
-    description: Отключение лимита предметов в автопродаже
-    default: op
   primeseller.admin:
     description: Доступ к командам админа
     default: op

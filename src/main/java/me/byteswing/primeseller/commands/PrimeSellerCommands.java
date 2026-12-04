@@ -126,7 +126,6 @@ public class PrimeSellerCommands implements CommandExecutor {
     private void reloadConfig() {
         ConfigManager.reloadConfigurations();
         LanguageManager.reload(plugin);
-        EconomyManager.reload();
         Chat.init(plugin);
     }
 

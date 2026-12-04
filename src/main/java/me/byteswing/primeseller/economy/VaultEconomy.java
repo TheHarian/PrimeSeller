@@ -24,7 +24,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.jetbrains.annotations.NotNull;
 
-public class VaultEconomy implements EconomyProvider {
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class VaultEconomy {
     private final PrimeSeller plugin;
     private final Economy economy;
 
@@ -65,7 +68,9 @@ public class VaultEconomy implements EconomyProvider {
     }
 
     public @NotNull String format(double amount) {
-        double rounded = round(amount);
+        double rounded = BigDecimal.valueOf(amount)
+                .setScale(2, RoundingMode.HALF_UP)
+                .doubleValue();
 
         if (economy == null) {
             return String.format("%.2f", rounded);
